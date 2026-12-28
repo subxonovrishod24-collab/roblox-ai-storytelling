@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROBLOX AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:25px 0}
+h1{color:#a78bfa;font-size:29px}
+header p{color:#aaa}
+.container{max-width:650px;margin:auto}
+.card{
+ background:#171729;border:1px solid #33334d;
+ border-radius:16px;padding:20px;margin:15px 0;
+}
+h2{font-size:19px;color:#c4b5fd}
+textarea,input{
+ width:100%;padding:14px;margin:10px 0;
+ background:#0d0d1c;color:white;
+ border:1px solid #494966;border-radius:10px;
+ font-size:15px;
+}
+textarea{height:120px;resize:vertical}
+button{
+ width:100%;padding:14px;border:0;
+ border-radius:10px;background:#7c3aed;
+ color:white;font-size:16px;font-weight:bold;
+}
+button:active{opacity:.7}
+.result{
+ white-space:pre-wrap;background:#101020;
+ padding:14px;border-radius:10px;
+ margin-top:12px;min-height:35px;
+}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🎮 ROBLOX AI STUDIO</h1>
+<p>All-in-one Roblox Creative Studio</p>
+</header>
+
+<div class="card">
+<h2>📖 AI STORY</h2>
+<textarea id="story" placeholder="Hikoya g‘oyasini yozing..."></textarea>
+<button onclick="makeStory()">Hikoya yaratish</button>
+<div class="result" id="storyResult">Hikoyangiz shu yerda chiqadi.</div>
+</div>
+
+<div class="card">
+<h2>🎨 AI IMAGE</h2>
+<input id="imagePrompt" placeholder="Rasm uchun tavsif yozing...">
+<button onclick="makeImage()">Prompt yaratish</button>
+<div class="result" id="imageResult">Rasm prompti shu yerda chiqadi.</div>
+</div>
+
+<div class="card">
+<h2>🎙️ AI VOICE</h2>
+<textarea id="voiceText" placeholder="Ovozga aylantiriladigan matn..."></textarea>
+<button onclick="speak()">Matnni ovoz chiqarib o‘qish</button>
+</div>
+
+<div class="card">
+<h2>🎬 AI VIDEO</h2>
+<textarea id="videoPrompt" placeholder="Video sahnasini yozing..."></textarea>
+<button onclick="makeVideo()">Video prompt yaratish</button>
+<div class="result" id="videoResult">Video prompti shu yerda chiqadi.</div>
+</div>
+
+<footer style="text-align:center;color:#777;padding:25px">
+ROBLOX AI STUDIO © 2026
+</footer>
+</div>
+
+<script>
+function makeStory(){
+let idea=document.getElementById('story').value.trim();
+if(!idea){alert('Avval hikoya g‘oyasini yozing!');return;}
+document.getElementById('storyResult').textContent=
+"ROBLOX HIKOYA\n\nG‘oya: "+idea+
+"\n\n1-SAHNA: Hikoyaning boshlanishi.\n"+
+"2-SAHNA: Qahramon muammoga duch keladi.\n"+
+"3-SAHNA: Kutilmagan voqea yuz beradi.\n"+
+"4-SAHNA: Qahramon sinovdan o‘tadi.\n"+
+"5-SAHNA: Hayajonli yakun.\n\n"+
+"Bu hozircha oddiy ssenariy shabloni. Keyin haqiqiy AI ulaymiz.";
+}
+function makeImage(){
+let p=document.getElementById('imagePrompt').value.trim();
+if(!p){alert('Tavsif yozing!');return;}
+document.getElementById('imageResult').textContent=
+"Roblox cinematic 3D style, detailed characters, dramatic lighting, high quality, 9:16 composition. Scene: "+p;
+}
+function speak(){
+let t=document.getElementById('voiceText').value.trim();
+if(!t){alert('Matn yozing!');return;}
+if(!('speechSynthesis' in window)){alert('Bu brauzerda ovoz funksiyasi mavjud emas.');return;}
+let u=new SpeechSynthesisUtterance(t);
+u.lang='uz-UZ';
+speechSynthesis.cancel();
+speechSynthesis.speak(u);
+}
+function makeVideo(){
+let p=document.getElementById('videoPrompt').value.trim();
+if(!p){alert('Video sahnasini yozing!');return;}
+document.getElementById('videoResult').textContent=
+"Roblox cinematic animation, smooth camera movement, detailed 3D environment, dramatic lighting, vertical 9:16 format. Scene: "+p;
+}
+</script>
+</body>
+</html>
